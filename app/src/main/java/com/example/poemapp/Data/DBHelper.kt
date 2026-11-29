@@ -342,6 +342,7 @@ class DBHelper(context: Context) :
         return list
     }
 
+
     //一个专门用于获取详情页诗词所有信息的函数
     fun queryPoemById(id: String): Poem? {
         val cursor = readableDatabase.query(
