@@ -14,6 +14,7 @@ import com.example.poemapp.Ui.DetailActivity
 import com.example.poemapp.Ui.PoemAdapter
 import com.example.poemapp.model.Poem
 import org.json.JSONArray
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -23,7 +24,7 @@ import java.util.Locale
 private lateinit var db: DBHelper
 
 class DBHelper(context: Context) :
-    SQLiteOpenHelper(context, "poem.db", null, 6) {
+    SQLiteOpenHelper(context, "poem.db", null, 8) {
 
     // ==================== 建表语句 ====================
 
@@ -79,6 +80,14 @@ class DBHelper(context: Context) :
         )
     """.trimIndent()
 
+    //创建作者表（一个作者只存一份生平）
+    private val createAuthor = """
+    create table author (
+        name text primary key,
+        bio text
+    )
+    """.trimIndent()
+
     // ==================== 建库 / 升级 ====================
 
     // 数据库文件不存在时执行一次：把四张表一次建好
@@ -87,6 +96,7 @@ class DBHelper(context: Context) :
         db.execSQL(createPoem)
         db.execSQL(createFavorite)
         db.execSQL(createHistory)
+        db.execSQL(createAuthor)
     }
 
     // 数据库已存在、版本号变了时执行：老库补新表
@@ -109,6 +119,14 @@ class DBHelper(context: Context) :
         // 版本 5 -> 6：给用户表加字号列
         if (oldVersion < 6) {
             db.execSQL("alter table users add column font_scale text")
+        }
+        if (oldVersion < 7) {
+            db.execSQL("delete from poem")   // 清空旧数据，让 importPoems 重新导入
+        }
+        // 版本 7 -> 8：补建作者表（v7 漏写导致作者表没建），并重新导入数据
+        if (oldVersion < 8) {
+            db.execSQL(createAuthor)
+            db.execSQL("delete from poem")
         }
     }
 
@@ -243,35 +261,57 @@ class DBHelper(context: Context) :
         // 诗词数量大于零说明已经导入过数据，导过了就不重复导
         if (poemCount() > 0) return
 
-        //下面是在把assets里面的文件读成字符串
-        val json = context.assets.open("poems_app.json")//打开assets文件
-            .bufferedReader()//这是那个储存字节并拼成字符串的缓冲带
-            .use { it.readText() }//一口气读完，转换为字符串
+        //把 assets 里的诗词文件读成字符串
+        val json = context.assets.open("poems_app.json")
+            .bufferedReader()
+            .use { it.readText() }
 
-        val array = JSONArray(json)//把字符串变为数组
+        val array = JSONArray(json)
         val db = writableDatabase
 
-        for (i in 0 until array.length()) {
-            val o = array.getJSONObject(i)
-            //打包
-            val values = ContentValues().apply {
-                put("id", o.getString("id"))
-                put("title", o.getString("title"))
-                put("author", o.getString("author"))
-                put("dynasty", o.getString("dynasty"))
-                put("genre", o.getString("genre"))
-                put("format", o.getString("format"))
-                put("collection", o.getString("collection"))
-                put("theme", o.getString("theme"))
-                put("content", o.getString("content"))
-                put("translate", o.getString("translate"))
-                put("notes", o.getString("notes"))
-                put("appreciation", o.getString("appreciation"))
-                put("famous_line", o.getString("famousLine"))
-                put("author_bio", o.getString("authorBio"))
+        db.beginTransaction()          // 开事务：1524 条一起提交，快很多
+        try {
+            for (i in 0 until array.length()) {
+                val o = array.getJSONObject(i)
+                //打包
+                val values = ContentValues().apply {
+                    put("id", o.getString("id"))
+                    put("title", o.getString("title"))
+                    put("author", o.getString("author"))
+                    put("dynasty", o.getString("dynasty"))
+                    put("genre", o.getString("genre"))
+                    put("format", o.getString("format"))
+                    put("collection", o.getString("collection"))
+                    put("theme", o.getString("theme"))
+                    put("content", o.getString("content"))
+                    put("translate", o.getString("translate"))
+                    put("notes", o.getString("notes"))
+                    put("appreciation", o.getString("appreciation"))
+                    put("famous_line", o.getString("famousLine"))
+                    put("author_bio", "")          // 生平改存 author 表了
+                }
+                //插入
+                db.insert("poem", null, values)
             }
-            //插入
-            db.insert("poem", null, values)
+
+            //导入作者生平（authors_app.json 是对象：{作者名: 生平}）
+            val authorJson = context.assets.open("authors_app.json")
+                .bufferedReader()
+                .use { it.readText() }
+            val authorObj = JSONObject(authorJson)
+            val keys = authorObj.keys()
+            while (keys.hasNext()) {
+                val name = keys.next()
+                val values = ContentValues().apply {
+                    put("name", name)
+                    put("bio", authorObj.getString(name))
+                }
+                db.insert("author", null, values)
+            }
+
+            db.setTransactionSuccessful()   // 全部成功才提交（少了这句会回滚）
+        } finally {
+            db.endTransaction()             // 无论成功失败都结束事务
         }
     }
 
@@ -326,6 +366,17 @@ class DBHelper(context: Context) :
                 appreciation = c.getString(c.getColumnIndexOrThrow("appreciation")),
                 authorBio = c.getString(c.getColumnIndexOrThrow("author_bio"))
             )
+        }
+    }
+
+    //按作者名查生平
+    fun getAuthorBio(author: String): String {
+        val cursor = readableDatabase.query(
+            "author", arrayOf("bio"), "name = ?", arrayOf(author), null, null, null
+        )
+        cursor.use { c ->
+            if (!c.moveToFirst()) return ""
+            return c.getString(c.getColumnIndexOrThrow("bio")) ?: ""
         }
     }
 

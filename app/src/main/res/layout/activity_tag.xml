@@ -88,21 +88,24 @@
     </com.google.android.material.card.MaterialCardView>
 
     <!-- ③ 列表 -->
+
+    <!-- ④ 空状态 -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvTagPoems"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="12dp"
+        android:clipToPadding="false"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:paddingBottom="24dp"
-        android:clipToPadding="false"
-        app:layout_constraintTop_toBottomOf="@id/cardHeader"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/cardHeader"
+        app:layout_constraintVertical_bias="0.0" />
 
-    <!-- ④ 空状态 -->
     <TextView
         android:id="@+id/tvEmpty"
         android:layout_width="wrap_content"

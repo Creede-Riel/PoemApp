@@ -68,7 +68,7 @@ class DetailActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvDetailNotes).text = poem.notes
         findViewById<TextView>(R.id.tvDetailTranslate).text = poem.translate
         findViewById<TextView>(R.id.tvDetailAppreciation).text = poem.appreciation
-        findViewById<TextView>(R.id.tvDetailAuthorBio).text = poem.authorBio
+        findViewById<TextView>(R.id.tvDetailAuthorBio).text = DBHelper(this).getAuthorBio(poem.author)
         //多加一个换行，看起来更舒服
         findViewById<TextView>(R.id.tvDetailAppreciation).text =
             poem.appreciation.replace("\n", "\n\n")
