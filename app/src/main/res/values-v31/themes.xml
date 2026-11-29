@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12（API 31）及以上的启动画面背景色 -->
+    <style name="Theme.PoemApp" parent="Base.Theme.PoemApp">
+        <item name="android:windowSplashScreenBackground">#F2FAF8</item>
+        <item name="android:windowBackground">#F2FAF8</item>
+    </style>
+</resources>

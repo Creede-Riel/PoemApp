@@ -5,10 +5,11 @@
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
-    <style name="Theme.PoemApp" parent="Base.Theme.PoemApp" />
-
     <!-- 底部导航栏"选中胶囊"的颜色：改成浅青，替换默认的浅紫 -->
     <style name="NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">#DCEFEA</item>
+    </style>
+    <style name="Theme.PoemApp" parent="Base.Theme.PoemApp">
+        <item name="android:windowBackground">#F2FAF8</item>
     </style>
 </resources>
