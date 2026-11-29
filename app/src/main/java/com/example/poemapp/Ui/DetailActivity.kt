@@ -15,6 +15,7 @@ import com.example.poemapp.R
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import java.util.Locale
+import kotlin.jvm.java
 
 class DetailActivity : AppCompatActivity() {
     //留一个检查诗词收藏状态的变量
@@ -130,13 +131,19 @@ class DetailActivity : AppCompatActivity() {
                 val chip = Chip(this)
                 chip.text = tag
                 chip.isCheckable = false
-                chip.isClickable = false
                 chip.textSize = 12f
                 chip.chipBackgroundColor = ColorStateList.valueOf(Color.parseColor("#EFEFEF"))
                 chip.setTextColor(Color.parseColor("#555555"))
                 chip.setPadding(8, 0, 8, 0)
                 chip.chipStrokeWidth = 0f
                 chipTags.addView(chip)
+
+                chip.isClickable = true
+                chip.setOnClickListener {
+                    val intent = Intent(this, TagActivity::class.java)
+                    intent.putExtra("theme", tag)     // tag 就是 "写山"
+                    startActivity(intent)
+                }
             }
         }
         chipTags.visibility = if (tags.isEmpty()) View.GONE else View.VISIBLE

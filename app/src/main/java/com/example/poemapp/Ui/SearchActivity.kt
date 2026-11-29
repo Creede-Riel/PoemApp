@@ -34,12 +34,7 @@ class SearchActivity : AppCompatActivity() {
         val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         imm.showSoftInput(etSearch, InputMethodManager.SHOW_IMPLICIT)
 
-// 如果从别处带着关键词进来（详情页标签、adb 测试）
-        val preKeyword = intent.getStringExtra("keyword")
-        if (!preKeyword.isNullOrEmpty()) {
-            etSearch.setText(preKeyword)
-            etSearch.setSelection(preKeyword.length)     // 光标放末尾
-        }
+
 
         // 输入框内容变化 → 立刻搜索（边打边搜）
         etSearch.addTextChangedListener(object : TextWatcher {

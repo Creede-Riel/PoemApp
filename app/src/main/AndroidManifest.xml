@@ -30,6 +30,7 @@
         <activity
             android:name=".Ui.SearchActivity"
             android:exported="true" />
+        <activity android:name=".Ui.TagActivity" />
     </application>
 
 </manifest>

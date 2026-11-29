@@ -23,7 +23,7 @@ import java.util.Locale
 private lateinit var db: DBHelper
 
 class DBHelper(context: Context) :
-    SQLiteOpenHelper(context, "poem.db", null, 5) {
+    SQLiteOpenHelper(context, "poem.db", null, 6) {
 
     // ==================== 建表语句 ====================
 
@@ -34,7 +34,8 @@ class DBHelper(context: Context) :
             username text,
             password text,
             nickname text,
-            avatar text      
+            avatar text,
+            font_scale text      
         )
     """.trimIndent()
 
@@ -104,6 +105,10 @@ class DBHelper(context: Context) :
         }
         if (oldVersion < 5) {
             db.execSQL("alter table users add column avatar text")
+        }
+        // 版本 5 -> 6：给用户表加字号列
+        if (oldVersion < 6) {
+            db.execSQL("alter table users add column font_scale text")
         }
     }
 
@@ -194,6 +199,26 @@ class DBHelper(context: Context) :
     fun updateAvatar(username: String, avatarName: String) {
         val values = ContentValues().apply {
             put("avatar", avatarName)
+        }
+        writableDatabase.update("users", values, "username = ?", arrayOf(username))
+    }
+
+    //查字号（没设置过就返回 1.0f = 默认）
+    fun getFontScale(username: String): Float {
+        val cursor = readableDatabase.query(
+            "users", arrayOf("font_scale"), "username = ?", arrayOf(username), null, null, null
+        )
+        cursor.use { c ->
+            if (!c.moveToFirst()) return 1.0f
+            val v = c.getString(c.getColumnIndexOrThrow("font_scale")) ?: ""
+            return if (v.isEmpty()) 1.0f else v.toFloatOrNull() ?: 1.0f
+        }
+    }
+
+    //改字号
+    fun updateFontScale(username: String, scale: Float) {
+        val values = ContentValues().apply {
+            put("font_scale", scale.toString())
         }
         writableDatabase.update("users", values, "username = ?", arrayOf(username))
     }
@@ -482,6 +507,33 @@ class DBHelper(context: Context) :
             arrayOf("id", "title", "author", "dynasty", "content", "famous_line"),
             "title like? or author like? or content like?",
             arrayOf(pattern, pattern, pattern),
+            null, null, null
+        )
+        cursor.use { c ->
+            while (c.moveToNext()) {
+                list.add(
+                    Poem(
+                        id = c.getString(c.getColumnIndexOrThrow("id")),
+                        title = c.getString(c.getColumnIndexOrThrow("title")),
+                        author = c.getString(c.getColumnIndexOrThrow("author")),
+                        dynasty = c.getString(c.getColumnIndexOrThrow("dynasty")),
+                        content = c.getString(c.getColumnIndexOrThrow("content")),
+                        famousLine = c.getString(c.getColumnIndexOrThrow("famous_line"))
+                    )
+                )
+            }
+        }
+        return list
+    }
+
+    fun queryPoemsByTheme(theme: String): List<Poem> {
+        val list = mutableListOf<Poem>()
+        val pattern = "%$theme%"
+        val cursor = readableDatabase.query(
+            "poem",
+            arrayOf("id", "title", "author", "dynasty", "content", "famous_line"),
+            "theme like?",
+            arrayOf(pattern),
             null, null, null
         )
         cursor.use { c ->
