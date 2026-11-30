@@ -24,7 +24,7 @@ import java.util.Locale
 private lateinit var db: DBHelper
 
 class DBHelper(context: Context) :
-    SQLiteOpenHelper(context, "poem.db", null, 8) {
+    SQLiteOpenHelper(context, "poem.db", null, 9) {
 
     // ==================== 建表语句 ====================
 
@@ -127,6 +127,11 @@ class DBHelper(context: Context) :
         if (oldVersion < 8) {
             db.execSQL(createAuthor)
             db.execSQL("delete from poem")
+        }
+        // 版本 8 -> 9：作者简介改成可读文本，重新导入
+        if (oldVersion < 9) {
+            db.execSQL("delete from poem")
+            db.execSQL("delete from author")
         }
     }
 
