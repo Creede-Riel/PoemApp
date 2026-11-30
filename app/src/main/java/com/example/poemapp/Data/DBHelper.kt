@@ -2,16 +2,8 @@ package com.example.poemapp.Data
 
 import android.content.ContentValues
 import android.content.Context
-import android.content.Intent
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import android.view.View
-import androidx.core.content.ContextCompat.startActivity
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.example.poemapp.R
-import com.example.poemapp.Ui.DetailActivity
-import com.example.poemapp.Ui.PoemAdapter
 import com.example.poemapp.model.Poem
 import org.json.JSONArray
 import org.json.JSONObject

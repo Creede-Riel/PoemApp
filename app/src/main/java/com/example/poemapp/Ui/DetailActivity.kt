@@ -28,10 +28,22 @@ class DetailActivity : AppCompatActivity() {
 
         tts = TextToSpeech(this) { status ->
             //这个是初始化回调，初始化需要时间，系统初始化完成后会把状态结果传回来
+            val btn = findViewById<Button>(R.id.btnSpeak)
             if (status == TextToSpeech.SUCCESS) {
-                //初始化成功才会把朗读语音设置成中文，初始化失败就不设置语音
-                tts?.language = Locale.CHINESE
-                Log.d("PoemApp", "中文支持度=${tts?.isLanguageAvailable(Locale.CHINESE)}")
+                //初始化成功才设置中文，并检查这台设备到底有没有中文语音包
+                val result = tts?.setLanguage(Locale.CHINESE)
+                Log.d("PoemApp", "中文支持度=$result")
+                if (result == TextToSpeech.LANG_MISSING_DATA ||
+                    result == TextToSpeech.LANG_NOT_SUPPORTED
+                ) {
+                    //设备没装中文语音包：不让点，并说明原因
+                    btn.isEnabled = false
+                    btn.text = "无中文语音"
+                }
+            } else {
+                //引擎没初始化成功：同样不让点
+                btn.isEnabled = false
+                btn.text = "朗读不可用"
             }
         }
 
@@ -76,6 +88,8 @@ class DetailActivity : AppCompatActivity() {
             poem.translate.replace("\n", "\n\n")
         findViewById<TextView>(R.id.tvDetailNotes).text =
             poem.notes.replace("\n", "\n\n")
+        findViewById<TextView>(R.id.tvDetailAuthorBio).text =
+            DBHelper(this).getAuthorBio(poem.author).replace("\n", "\n\n")
 
         findViewById<TextView>(R.id.btnBack).setOnClickListener {
             finish()          // 关掉自己，回到列表
