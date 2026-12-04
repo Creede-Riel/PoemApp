@@ -50,22 +50,21 @@
 |---|---|
 | ![首页](screenshots/home_default.png) | ![发现](screenshots/find.png) |
 
-| 诗词详情（头图 + 原文 + 朗读/收藏） | 我的收藏 |
+| 诗词详情（头图 + 原文 + 朗读/收藏） | 主题浏览（点标签进入） |
 |---|---|
-| ![详情](screenshots/detail.png) | ![收藏](screenshots/favorite.png) |
+| ![详情](screenshots/detail.png) | ![主题浏览](screenshots/tag.png) |
 
-| 我的（头像 / 昵称 / 改密码 / 关于） | 选择头像（边框标记 + 确认生效） |
+| 我的收藏 | 我的（头像 / 昵称 / 改密码） |
 |---|---|
-| ![我的](screenshots/profile.png) | ![选择头像](screenshots/avatar_picker.png) |
+| ![收藏](screenshots/favorite.png) | ![我的](screenshots/profile.png) |
 
-| 浏览历史 | 关于 |
+| 选择头像（边框标记 + 确认生效） | 浏览历史 |
 |---|---|
-| ![浏览历史](screenshots/history.png) | ![关于](screenshots/about.png) |
+| ![选择头像](screenshots/avatar_picker.png) | ![浏览历史](screenshots/history.png) |
 
-| 退出登录（二次确认） |  |
+| 关于 | 退出登录（二次确认） |
 |---|---|
-| ![退出确认](screenshots/logout-dialog.png) |  |
-
+| ![关于](screenshots/about.png) | ![退出确认](screenshots/logout-dialog.png) |
 ---
 
 ## 技术栈
