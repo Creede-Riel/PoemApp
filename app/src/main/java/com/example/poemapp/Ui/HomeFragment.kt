@@ -14,6 +14,7 @@ import com.example.poemapp.R
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import java.util.Calendar
+import kotlin.apply
 
 
 //先加载布局，直接把布局传进来
@@ -21,9 +22,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     // null = 全部，否则是选中的朝代
     private var currentDynasty: String? = null
-
+    private var needRestoreScroll = true
     // 数据库对象（refreshList 里也要用，所以放类里）
     private lateinit var db: DBHelper
+    private val uiPrefs by lazy {
+        requireContext().getSharedPreferences("ui_prefs", Context.MODE_PRIVATE)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -97,7 +101,28 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             val selected = checkedChip.text.toString()
 
             currentDynasty = if (selected == "全部") null else selected
+            uiPrefs.edit().putString("lastDynasty", selected).apply()
             refreshList()
+
+        }
+
+
+        val savedDynasty = uiPrefs.getString("lastDynasty", null)
+        if (!savedDynasty.isNullOrEmpty()) {
+            for (i in 0 until chipGroup.childCount) {
+                val c = chipGroup.getChildAt(i) as Chip
+                if (c.text.toString() == savedDynasty) {
+                    chipGroup.check(c.id)    // 会触发监听器 → 自动筛选
+                    break
+                }
+            }
+            // 恢复滚动位置（只做一次，放在朝代恢复之后）
+            val savedScroll = uiPrefs.getInt("homeScroll", 0)
+            val rvView = view.findViewById<androidx.recyclerview.widget.RecyclerView>(R.id.rvPoems)
+            val count = rvView.adapter?.itemCount ?: 0
+            if (savedScroll in 1 until count) {
+                rvView.scrollToPosition(savedScroll)
+            }
         }
 
 
@@ -126,8 +151,22 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         // 筛选时隐藏"今日推荐"
         v.findViewById<View>(R.id.cardDaily).visibility =
             if (currentDynasty == null) View.VISIBLE else View.GONE
+
     }
 
+    override fun onDestroyView() {
+        val v = view
+        if (v != null) {
+            val lm = v.findViewById<RecyclerView>(R.id.rvPoems)
+                .layoutManager as? LinearLayoutManager
+            if (lm != null) {
+                uiPrefs.edit().putInt("homeScroll", lm.findFirstVisibleItemPosition()).apply()
+            }
+        }
+        super.onDestroyView()
+    }
 }
+
+
 
 
