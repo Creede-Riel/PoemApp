@@ -86,8 +86,6 @@ class DetailActivity : AppCompatActivity() {
             poem.appreciation.replace("\n", "\n\n")
         findViewById<TextView>(R.id.tvDetailTranslate).text =
             poem.translate.replace("\n", "\n\n")
-        findViewById<TextView>(R.id.tvDetailNotes).text =
-            poem.notes.replace("\n", "\n\n")
         findViewById<TextView>(R.id.tvDetailAuthorBio).text =
             DBHelper(this).getAuthorBio(poem.author).replace("\n", "\n\n")
 

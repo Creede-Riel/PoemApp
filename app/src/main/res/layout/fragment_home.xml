@@ -31,7 +31,10 @@
         android:layout_marginTop="16dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/svDynasty">
+        app:layout_constraintTop_toBottomOf="@id/svDynasty"
+        android:background="@drawable/bg_card"
+        android:clipToOutline="true"
+        android:elevation="1dp">
 
     <!-- 第 1 层：底图 -->
     <ImageView
@@ -70,7 +73,8 @@
             android:text="静夜思"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="#1A1A1A" />
+            android:textColor="#1A1A1A"
+            android:fontFamily="serif"/>
 
         <TextView
             android:id="@+id/tvDailyAuthor"

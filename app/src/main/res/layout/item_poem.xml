@@ -3,9 +3,11 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:layout_marginBottom="8dp"
-    android:background="#FFFFFF">
+    android:padding="18dp"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card"
+    android:elevation="1dp"
+    android:outlineProvider="background">
 
     <!-- 标题：18sp 粗体 -->
     <TextView
@@ -15,7 +17,8 @@
         android:text="静夜思"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:textColor="#1A1A1A" />
+        android:textColor="#1A1A1A"
+        android:fontFamily="serif"/>
 
     <!-- 作者 · 朝代：14sp 灰色 -->
     <TextView

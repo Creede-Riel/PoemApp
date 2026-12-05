@@ -10,10 +10,10 @@
         android:id="@+id/barBack"
         android:layout_width="0dp"
         android:layout_height="52dp"
-        android:background="#F2FFFFFF"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        android:background="#FFFFFF">
 
         <TextView
             android:id="@+id/btnBack"
@@ -48,7 +48,10 @@
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="150dp">
+        android:layout_height="150dp"
+        android:background="@drawable/bg_card"
+        android:clipToOutline="true"
+        android:elevation="2dp">
 
         <ImageView
             android:layout_width="match_parent"
@@ -80,7 +83,8 @@
             android:text="静夜思"
             android:textSize="28sp"
             android:textStyle="bold"
-            android:textColor="#1A1A1A" />
+            android:textColor="#1A1A1A"
+            android:fontFamily="serif"/>
 
 
         <!-- 作者 · 朝代 -->
@@ -110,11 +114,7 @@
 
 
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="16dp"
-            android:background="#EEEEEE" />
+
 
         <!-- 原文 -->
         <TextView
