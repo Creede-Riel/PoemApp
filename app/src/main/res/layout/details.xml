@@ -62,7 +62,7 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#33FFFFFF" />
+            android:background="#59FFFFFF" />
 
 
 
@@ -151,7 +151,8 @@
                 android:textColor="#7CB342"
                 android:backgroundTint="#FFFFFF"
                 app:strokeColor="#7CB342"
-                app:strokeWidth="1dp" />
+                app:strokeWidth="1dp"
+                android:layout_marginStart="16dp"/>
 
         </LinearLayout>
 
