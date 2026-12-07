@@ -80,14 +80,22 @@ class DetailActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvDetailNotes).text = poem.notes
         findViewById<TextView>(R.id.tvDetailTranslate).text = poem.translate
         findViewById<TextView>(R.id.tvDetailAppreciation).text = poem.appreciation
-        findViewById<TextView>(R.id.tvDetailAuthorBio).text = DBHelper(this).getAuthorBio(poem.author)
+        val bio = DBHelper(this).getAuthorBio(poem.author)
+        val bioText = findViewById<TextView>(R.id.tvDetailAuthorBio)
+
+        if (bio.isEmpty()) {
+            bioText.text = "暂无生平资料"
+            bioText.setTextColor(Color.parseColor("#BBBBBB"))   // 浅灰，弱化
+        } else {
+            bioText.setTextColor(Color.parseColor("#444444"))   // 正常色
+            bioText.text = bio.replace("\n", "\n\n")
+        }
+
         //多加一个换行，看起来更舒服
         findViewById<TextView>(R.id.tvDetailAppreciation).text =
             poem.appreciation.replace("\n", "\n\n")
         findViewById<TextView>(R.id.tvDetailTranslate).text =
             poem.translate.replace("\n", "\n\n")
-        findViewById<TextView>(R.id.tvDetailAuthorBio).text =
-            DBHelper(this).getAuthorBio(poem.author).replace("\n", "\n\n")
 
         findViewById<TextView>(R.id.btnBack).setOnClickListener {
             finish()          // 关掉自己，回到列表
@@ -133,11 +141,25 @@ class DetailActivity : AppCompatActivity() {
         chipTags.removeAllViews()
 
         if (tags.isEmpty()) {
-            chipTags.visibility = View.GONE
-            tvTagLabel.visibility = View.GONE
-        } else {
             chipTags.visibility = View.VISIBLE
             tvTagLabel.visibility = View.VISIBLE
+
+            val chip = Chip(this)
+            chip.text = "无"
+            chip.isCheckable = false
+            chip.textSize = 12f
+            chip.chipBackgroundColor = ColorStateList.valueOf(Color.parseColor("#EFEFEF"))
+            chip.setTextColor(Color.parseColor("#555555"))
+            chip.setPadding(8, 0, 8, 0)
+            chip.chipStrokeWidth = 0f
+            chip.isClickable = true
+            chip.setOnClickListener {
+                val intent = Intent(this, TagActivity::class.java)
+                intent.putExtra("theme", "无")
+                startActivity(intent)
+            }
+            chipTags.addView(chip)
+        } else {
 
             tags.forEach { tag ->
                 val chip = Chip(this)
@@ -158,7 +180,6 @@ class DetailActivity : AppCompatActivity() {
                 }
             }
         }
-        chipTags.visibility = if (tags.isEmpty()) View.GONE else View.VISIBLE
             }
 
     //释放资源

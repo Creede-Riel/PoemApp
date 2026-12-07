@@ -139,7 +139,8 @@ class DBHelper(context: Context) :
         //插入数据
         writableDatabase.insert("users", null, values)
     }
-//检查登录时是否已经存在该账号
+
+    //检查登录时是否已经存在该账号
     fun checkLogin(username: String, password: String): Boolean {
         val cursor = writableDatabase.query(
             "users", null, "username = ?", arrayOf(username), null, null, null
@@ -577,14 +578,22 @@ class DBHelper(context: Context) :
 
     fun queryPoemsByTheme(theme: String): List<Poem> {
         val list = mutableListOf<Poem>()
-        val pattern = "%$theme%"
+
+        // "无" = 查没有主题标签的诗；其他 = 按顿号边界精确匹配
+        val (selection, args) = if (theme == "无") {
+            "trim(theme) = ''" to emptyArray<String>()
+        } else {
+            "(\u0027\u3001\u0027 || theme || \u0027\u3001\u0027) like ?" to arrayOf("\u3001%$theme%\u3001")
+        }
+
         val cursor = readableDatabase.query(
             "poem",
             arrayOf("id", "title", "author", "dynasty", "content", "famous_line"),
-            "theme like?",
-            arrayOf(pattern),
+            selection,
+            args,
             null, null, null
         )
+
         cursor.use { c ->
             while (c.moveToNext()) {
                 list.add(
