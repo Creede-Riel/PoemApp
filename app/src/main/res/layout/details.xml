@@ -154,6 +154,18 @@
                 app:strokeWidth="1dp"
                 android:layout_marginStart="16dp"/>
 
+            <Button
+                android:id="@+id/btnCopy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="复制📕"
+                android:textSize="14sp"
+                android:textColor="#7CB342"
+                android:backgroundTint="#FFFFFF"
+                app:strokeColor="#7CB342"
+                app:strokeWidth="1dp"
+                android:layout_marginStart="16dp"/>
+
         </LinearLayout>
 
 

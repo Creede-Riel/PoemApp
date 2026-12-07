@@ -1,5 +1,7 @@
 package com.example.poemapp.Ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -9,6 +11,7 @@ import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.poemapp.Data.DBHelper
 import com.example.poemapp.R
@@ -131,6 +134,15 @@ class DetailActivity : AppCompatActivity() {
                 favorited = true
                 btnFavorite.text = "★ 已收藏"
             }
+        }
+
+        //复制功能
+        val btnCopy=findViewById<Button>(R.id.btnCopy)
+        btnCopy.setOnClickListener {
+            val cm = getSystemService(ClipboardManager::class.java)          // ① 拿服务
+            val clip = ClipData.newPlainText("诗", poem.content)              // ② 打包文字
+            cm.setPrimaryClip(clip)                                                     // ③ 放进剪贴板
+            Toast.makeText(this,"诗词已复制", Toast.LENGTH_SHORT).show()
         }
 
 //把诗词的标签拆成小部分放进chip里
