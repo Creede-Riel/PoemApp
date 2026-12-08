@@ -425,7 +425,8 @@ class DBHelper(context: Context) :
     //查出这个用户收藏的所有诗（两张表用 id 配对）
     fun queryFavorites(username: String): List<Poem> {
         val cursor = readableDatabase.rawQuery(
-            "select p.* from poem p inner join favorite f on p.id = f.poem_id where f.username = ?",
+            "select p.* from poem p inner join favorite f on p.id = f.poem_id " +
+                    "where f.username = ? order by f.id desc",
             arrayOf(username)
         )
         val list = mutableListOf<Poem>()//准备一个可变的集合

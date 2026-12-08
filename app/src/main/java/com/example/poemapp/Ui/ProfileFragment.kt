@@ -221,7 +221,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile){
 
             一款古诗词学习应用：
             浏览 · 朗读 · 收藏 · 主题查询
-
+           
             诗词数据来自开源项目
             chinese-poetry-annotated（MIT 协议）
 

@@ -145,6 +145,15 @@ class DetailActivity : AppCompatActivity() {
             Toast.makeText(this,"诗词已复制", Toast.LENGTH_SHORT).show()
         }
 
+        findViewById<TextView>(R.id.tvShare).setOnClickListener {
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT,
+                    "《${poem.title}》${poem.author}\n${poem.content}\n—— 来自 PoemApp")
+            }
+            startActivity(Intent.createChooser(intent, "分享到"))
+        }
+
 //把诗词的标签拆成小部分放进chip里
         val tags = poem.theme.split("、").filter { it.isNotBlank() }
 
