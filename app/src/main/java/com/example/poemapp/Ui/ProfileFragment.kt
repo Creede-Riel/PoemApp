@@ -148,7 +148,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile){
                         Toast.makeText(requireContext(), "昵称不能为空", Toast.LENGTH_SHORT).show()
                         return@setPositiveButton
                     }
-                    if (newNickname.length > 9) {
+                    if (newNickname.length > 12) {
                         Toast.makeText(requireContext(), "昵称不得大于12个字", Toast.LENGTH_SHORT).show()
                         return@setPositiveButton
                     }
